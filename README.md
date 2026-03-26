@@ -16,5 +16,5 @@ Fitur Jasa Laundry:
 NIM         |Nama                   |Username Github
 ------------|-----------------------|----------------
 607062500027|Queen Keino Pala       |queenkeino
-6070625000xx|                       |
+607062500052|Silvi Nurfazri         |silvinurfazri6              
 6070625000xx|                       |
