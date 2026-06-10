@@ -1,169 +1,348 @@
+<?php
+session_start();
+if (!isset($_SESSION['id'])) {
+    header('Location: login.php');
+    exit();
+}
+
+include 'koneksi.php';
+$id = $_SESSION['id'];
+
+$sql = "SELECT nama_lengkap FROM tb_user WHERE id = $id";
+$result = mysqli_query($conn, $sql);
+$row = mysqli_fetch_assoc($result);
+$nama_lengkap = $row['nama_lengkap'];
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BubbleWash - Jasa Laundry Profesional</title>
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
     <style>
-        body { font-family: 'Poppins', sans-serif; color: #333; }
-        .navbar { background: white; box-shadow: 0 2px 15px rgba(0,0,0,0.1); }
-        .hero { 
-            background: linear-gradient(rgba(13, 110, 253, 0.8), rgba(13, 110, 253, 0.8)), url('https://images.unsplash.com/photo-1545173168-9f1947eebd01?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
-            background-size: cover;
-            background-position: center;
-            padding: 100px 0;
-            color: white;
+        /* RESET DASAR CSS */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
-        .card-service {
-            border: none;
-            transition: 0.3s;
-            border-radius: 15px;
+        body { 
+            font-family: Arial, Helvetica, sans-serif; 
+            color: #333; 
+            padding-top: 70px; /* Menghilangkan space kosong & memberi ruang bagi navbar fixed */
+            background-color: #ffffff;
         }
-        .card-service:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
         }
-        .icon-box {
-            width: 60px;
-            height: 60px;
-            background: #e7f1ff;
-            color: #0d6efd;
-            border-radius: 12px;
+
+        /* NAVBAR (Fixed di atas) */
+        .navbar { 
+            background: white; 
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1); 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            z-index: 1000;
             display: flex;
             align-items: center;
-            justify-content: center;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar-brand {
+            font-weight: bold;
             font-size: 24px;
-            margin-bottom: 20px;
+            color: #E1251B;
+            text-decoration: none;
         }
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .navbar-user {
+            font-weight: 600;
+            color: #333;
+        }
+        .btn-danger {
+            background-color: #dc3545;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .btn-danger:hover {
+            background-color: #bd2130;
+        }
+
+        /* HERO BANNER (Warna Merah Tel-U) */
+        .hero { 
+            background: linear-gradient(rgba(225, 37, 27, 0.9), rgba(225, 37, 27, 0.9));
+            padding: 100px 0;
+            color: white;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 38px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .hero p {
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .btn-light {
+            background-color: white;
+            color: #E1251B;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .btn-outline-light {
+            background-color: transparent;
+            color: white;
+            border: 1px solid white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        /* LACAK STATUS */
         .track-section {
-            margin-top: -50px;
-            z-index: 10;
+            margin-top: -40px;
             position: relative;
+            z-index: 10;
         }
-        footer { background: #f8f9fa; padding: 50px 0; }
+        .track-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .track-form {
+            display: flex;
+            gap: 15px;
+        }
+        .input-group {
+            flex: 1;
+            display: flex;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .input-icon {
+            background-color: #fff;
+            padding: 0 15px;
+            display: flex;
+            align-items: center;
+            color: #666;
+        }
+        .track-input {
+            width: 100%;
+            border: none;
+            padding: 12px;
+            outline: none;
+            font-size: 15px;
+        }
+        .btn-dark {
+            background-color: #212529;
+            color: white;
+            border: none;
+            padding: 0 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        /* SECTION LAYANAN UNGGULAN */
+        .layanan-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+        .section-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .section-subtitle {
+            color: #6c757d;
+            margin-bottom: 50px;
+        }
+        .row-layanan {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+        }
+        .col-layanan {
+            flex: 1;
+            max-width: 360px;
+        }
+        
+        /* CARD SERVICE (Border dipertebal jadi 3px) */
+        .card-service {
+            background: white;
+            border: 3px solid #e0e0e0; 
+            border-radius: 15px;
+            padding: 20px;
+            height: 100%; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+        .card-service:hover {
+            background-color: #f8f9fa;
+            border-color: #E1251B; 
+        }
+        
+        .service-img {
+            width: 100%;
+            height: 160px;
+            object-fit: contain; 
+            background-color: #ffffff;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .card-service h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        .card-service p {
+            color: #6c757d;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        .price {
+            color: #E1251B;
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: auto; 
+        }
+
+        /* FOOTER */
+        footer { 
+            background: #f8f9fa; 
+            padding: 50px 0; 
+            text-align: center;
+            border-top: 1px solid #e9ecef;
+        }
+        footer h4 {
+            color: #E1251B;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+        footer p {
+            color: #6c757d;
+        }
     </style>
 </head>
 <body>
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg sticky-top">
+    <nav class="navbar">
         <div class="container">
-            <a class="navbar-brand fw-bold text-primary" href="#"><i class="bi bi-droplet-fill"></i> Laundry Tel-U</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-link">Home</li>
-                    <li class="nav-link">Layanan</li>
-                    <li class="nav-link">Harga</li>
-                    <li class="nav-item">
-                        <a class="btn btn-primary ms-lg-3 px-4" href="form_pesan.php">Pesan Sekarang</a>
-                    </li>
-                </ul>
+            <a class="navbar-brand" href="#">Laundry Tel-U</a>
+            <div class="navbar-right">
+                <div class="navbar-user">
+                    Welcome, <?php echo htmlspecialchars($nama_lengkap); ?>!
+                </div>
+                <a href="logout.php" class="btn-danger">Logout</a>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero text-center">
+    <section class="hero">
         <div class="container">
-            <h1 class="display-4 fw-bold mb-3">Laundry Wangi & Bersih <br></h1>
-            <p class="lead mb-5">Cukup isi form, kami jemput, kami cuci, dan kami antar kembali ke depan pintu Anda.</p>
-            <div class="d-flex justify-content-center gap-3">
-                <a href="form_pesan.php" class="btn btn-light btn-lg px-4 fw-bold text-primary">Mulai Laundry</a>
-                <a href="#layanan" class="btn btn-outline-light btn-lg px-4">Lihat Layanan</a>
+            <h1>Laundry Wangi & Bersih</h1>
+            <p>Cukup isi form, kami jemput, kami cuci, dan kami antar kembali ke depan pintu Anda.</p>
+            <div class="hero-buttons">
+                <a href="form_pesan.php" class="btn-light">Mulai Laundry</a>
+                <a href="#layanan" class="btn-outline-light">Lihat Layanan</a>
             </div>
         </div>
     </section>
 
-    <!-- Track Order Section -->
     <section class="track-section">
         <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-md-8">
-                    <div class="card shadow-sm p-4 border-0">
-                        <form action="status.php" method="GET" class="row g-3 align-items-center">
-                            <div class="col-md-8">
-                                <div class="input-group">
-                                    <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
-                                    <input type="text" name="kode" class="form-control border-start-0 shadow-none" placeholder="Masukkan Kode Order (Contoh: LND-1234)" required>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <button type="submit" class="btn btn-dark w-100 py-2">Lacak Status</button>
-                            </div>
-                        </form>
+            <div class="track-card">
+                <form action="status.php" method="GET" class="track-form">
+                    <div class="input-group">
+                        <input type="text" name="kode" class="track-input" placeholder="Masukkan Kode Order (Contoh: LND-1234)" required>
+                    </div>
+                    <button type="submit" class="btn-dark">Lacak Status</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="layanan" class="layanan-section">
+        <div class="container">
+            <h2 class="section-title">Layanan Unggulan Kami</h2>
+            <p class="section-subtitle">Pilih jenis layanan yang sesuai dengan kebutuhan pakaian Anda</p>
+            
+            <div class="row-layanan">
+                <div class="col-layanan">
+                    <div class="card-service">
+                        <div>
+                            <img src="aset/Laundry Service free icons designed by GOWI.jpeg" alt="Cuci Kering" class="service-img">
+                            <h4>Cuci Kering</h4>
+                            <p>Cuci bersih dan kering siap pakai hanya dalam 24 jam.</p>
+                        </div>
+                        <div class="price">Rp 6.000 /kg</div>
+                    </div>
+                </div>
+
+                <div class="col-layanan">
+                    <div class="card-service"> <div>
+                            <img src="aset/download (22).jpeg" alt="Cuci Setrika" class="service-img">
+                            <h4>Cuci Setrika</h4>
+                            <p>Pakaian bersih, harum, dan rapi disetrika satu per satu.</p>
+                        </div>
+                        <div class="price">Rp 8.000 /kg</div>
+                    </div>
+                </div>
+
+                <div class="col-layanan">
+                    <div class="card-service">
+                        <div>
+                            <img src="aset/download (21).jpeg" alt="Cuci Spesial" class="service-img">
+                            <h4>Cuci Spesial</h4>
+                            <p>Perawatan khusus untuk jas, kebaya, atau sepatu.</p>
+                        </div>
+                        <div class="price">Mulai Rp 15.000</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="layanan" class="py-5 mt-5">
-        <div class="container py-5">
-            <div class="text-center mb-5">
-                <h2 class="fw-bold">Layanan Unggulan Kami</h2>
-                <p class="text-muted">Pilih jenis layanan yang sesuai dengan kebutuhan pakaian Anda</p>
-            </div>
-            <div class="row g-4 text-center">
-                <div class="col-md-4">
-                    <div class="card card-service p-4">
-                        <div class="icon-box mx-auto">
-                            <i class="bi bi-wind"></i>
-                        </div>
-                        <h4>Cuci Kering</h4>
-                        <p class="text-muted">Cuci bersih dan kering siap pakai hanya dalam 24 jam.</p>
-                        <h5 class="text-primary fw-bold">Rp 6.000 /kg</h5>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card card-service p-4">
-                        <div class="icon-box mx-auto">
-                            <i class="bi bi-layers"></i>
-                        </div>
-                        <h4>Cuci Setrika</h4>
-                        <p class="text-muted">Pakaian bersih, harum, dan rapi disetrika satu per satu.</p>
-                        <h5 class="text-primary fw-bold">Rp 8.000 /kg</h5>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card card-service p-4">
-                        <div class="icon-box mx-auto">
-                            <i class="bi bi-stars"></i>
-                        </div>
-                        <h4>Cuci Spesial</h4>
-                        <p class="text-muted">Perawatan khusus untuk jas, kebaya, atau sepatu kesayangan.</p>
-                        <h5 class="text-primary fw-bold">Mulai Rp 15.000</h5>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
     <footer>
-        <div class="container text-center">
-            <h4 class="fw-bold text-primary mb-3">BubbleWash</h4>
-            <p class="text-muted mb-4">Solusi laundry praktis untuk mahasiswa dan keluarga.</p>
-            <div class="d-flex justify-content-center gap-3 mb-4">
-                <a href="#" class="btn btn-outline-primary btn-sm rounded-circle"><i class="bi bi-instagram"></i></a>
-                <a href="#" class="btn btn-outline-primary btn-sm rounded-circle"><i class="bi bi-whatsapp"></i></a>
-                <a href="#" class="btn btn-outline-primary btn-sm rounded-circle"><i class="bi bi-facebook"></i></a>
-            </div>
-            <hr class="w-25 mx-auto">
-            <p class="small text-muted mt-3 mb-0">&copy; 2023 BubbleWash. Dibuat untuk Tugas Besar Pemrograman Web.</p>
+        <div class="container">
+            <h4>Laundry Tel-U</h4>
+            <p>Solusi laundry praktis untuk mahasiswa dan keluarga.</p>
         </div>
     </footer>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
