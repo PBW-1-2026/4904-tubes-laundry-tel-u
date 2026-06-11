@@ -1,23 +1,23 @@
 <?php
 session_start();
-if (!isset($_SESSION['id'])) {
+if (!isset($_SESSION['id_admin'])) {
     header('Location: login.php');
     exit();
 }
 
 include 'koneksi.php';
-$id = $_SESSION['id'];
+$id_admin = $_SESSION['id_admin'];
 
-$sql = "SELECT nama_lengkap FROM tb_user WHERE id = $id";
+$sql = "SELECT nama_admin FROM admin WHERE id_admin = $id_admin";
 $result = mysqli_query($conn, $sql);
 $row = mysqli_fetch_assoc($result);
-$nama_lengkap = $row['nama_lengkap'];
+$nama_admin = $row['nama_admin'];
 ?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>BubbleWash - Jasa Laundry Profesional</title>
+    <title>Laundry Tel-U - Jasa Laundry Profesional</title>
     <style>
         /* RESET DASAR CSS */
         * {
@@ -86,10 +86,16 @@ $nama_lengkap = $row['nama_lengkap'];
 
         /* HERO BANNER (Warna Merah Tel-U) */
         .hero { 
-            background: linear-gradient(rgba(225, 37, 27, 0.9), rgba(225, 37, 27, 0.9));
+            background-image: url('aset/Laundry home.jpeg');
             padding: 100px 0;
             color: white;
             text-align: center;
+            width: 100%;
+            height: 400px;
+        }
+        .hero-img{
+            width: 300px;
+            margin-bottom: 20px;
         }
         .hero h1 {
             font-size: 38px;
@@ -120,56 +126,6 @@ $nama_lengkap = $row['nama_lengkap'];
             padding: 12px 24px;
             border-radius: 6px;
             text-decoration: none;
-        }
-
-        /* LACAK STATUS */
-        .track-section {
-            margin-top: -40px;
-            position: relative;
-            z-index: 10;
-        }
-        .track-card {
-            background: white;
-            padding: 25px;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        .track-form {
-            display: flex;
-            gap: 15px;
-        }
-        .input-group {
-            flex: 1;
-            display: flex;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            overflow: hidden;
-        }
-        .input-icon {
-            background-color: #fff;
-            padding: 0 15px;
-            display: flex;
-            align-items: center;
-            color: #666;
-        }
-        .track-input {
-            width: 100%;
-            border: none;
-            padding: 12px;
-            outline: none;
-            font-size: 15px;
-        }
-        .btn-dark {
-            background-color: #212529;
-            color: white;
-            border: none;
-            padding: 0 30px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 15px;
-            font-weight: bold;
         }
 
         /* SECTION LAYANAN UNGGULAN */
@@ -265,7 +221,7 @@ $nama_lengkap = $row['nama_lengkap'];
             <a class="navbar-brand" href="#">Laundry Tel-U</a>
             <div class="navbar-right">
                 <div class="navbar-user">
-                    Welcome, <?php echo htmlspecialchars($nama_lengkap); ?>!
+                    Welcome, <?php echo htmlspecialchars($nama_admin); ?>!
                 </div>
                 <a href="logout.php" class="btn-danger">Logout</a>
             </div>
@@ -275,23 +231,9 @@ $nama_lengkap = $row['nama_lengkap'];
     <section class="hero">
         <div class="container">
             <h1>Laundry Wangi & Bersih</h1>
-            <p>Cukup isi form, kami jemput, kami cuci, dan kami antar kembali ke depan pintu Anda.</p>
             <div class="hero-buttons">
                 <a href="form_pesan.php" class="btn-light">Mulai Laundry</a>
-                <a href="#layanan" class="btn-outline-light">Lihat Layanan</a>
-            </div>
-        </div>
-    </section>
-
-    <section class="track-section">
-        <div class="container">
-            <div class="track-card">
-                <form action="status.php" method="GET" class="track-form">
-                    <div class="input-group">
-                        <input type="text" name="kode" class="track-input" placeholder="Masukkan Kode Order (Contoh: LND-1234)" required>
-                    </div>
-                    <button type="submit" class="btn-dark">Lacak Status</button>
-                </form>
+                <a href="#layanan" class="btn-outline-light">Data Pelanggan</a>
             </div>
         </div>
     </section>
@@ -307,7 +249,8 @@ $nama_lengkap = $row['nama_lengkap'];
                         <div>
                             <img src="aset/Laundry Service free icons designed by GOWI.jpeg" alt="Cuci Kering" class="service-img">
                             <h4>Cuci Kering</h4>
-                            <p>Cuci bersih dan kering siap pakai hanya dalam 24 jam.</p>
+                            <p>Cuci bersih dan kering siap pakai.</p>
+                            <p>est 1 Hari</p>
                         </div>
                         <div class="price">Rp 6.000 /kg</div>
                     </div>
@@ -315,11 +258,12 @@ $nama_lengkap = $row['nama_lengkap'];
 
                 <div class="col-layanan">
                     <div class="card-service"> <div>
-                            <img src="aset/download (22).jpeg" alt="Cuci Setrika" class="service-img">
+                            <img src="aset/cuci strika.jpeg" alt="Cuci Setrika" class="service-img">
                             <h4>Cuci Setrika</h4>
-                            <p>Pakaian bersih, harum, dan rapi disetrika satu per satu.</p>
+                            <p>Pakaian bersih, harum, dan rapi disetrika.</p>
+                            <p>est 1 Hari</p>
                         </div>
-                        <div class="price">Rp 8.000 /kg</div>
+                        <div class="price">Rp 9.000 /kg</div>
                     </div>
                 </div>
 
@@ -329,8 +273,20 @@ $nama_lengkap = $row['nama_lengkap'];
                             <img src="aset/download (21).jpeg" alt="Cuci Spesial" class="service-img">
                             <h4>Cuci Spesial</h4>
                             <p>Perawatan khusus untuk jas, kebaya, atau sepatu.</p>
+                            <p> est 2 - 3 Hari</p>
                         </div>
                         <div class="price">Mulai Rp 15.000</div>
+                    </div>
+                </div>
+
+                <div class="col-layanan">
+                    <div class="card-service"> <div>
+                            <img src="aset/download (22).jpeg" alt="Cuci Setrika" class="service-img">
+                            <h4>Setrika Saja</h4>
+                            <p>Pakaian bersih, harum, dan rapi disetrika.</p>
+                            <p>est 2 Hari</p>
+                        </div>
+                        <div class="price">Rp 8.000 /kg</div>
                     </div>
                 </div>
             </div>

@@ -3,22 +3,26 @@ include 'koneksi.php';
 session_start();
 
 $error = "";
-// tessss
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     $username = mysqli_real_escape_string($conn, $_POST['username']);
     $password = $_POST['password'];
 
-    $sql = "SELECT id, password FROM tb_user WHERE username = '$username'";
+    $sql = "SELECT id_admin, nama_admin, password
+            FROM admin
+            WHERE username = '$username'";
+
     $result = mysqli_query($conn, $sql);
 
     if (mysqli_num_rows($result) == 1) {
 
         $row = mysqli_fetch_assoc($result);
 
-        if (password_verify($password, $row['password'])) {
+        if ($password == $row['password']) {
 
-            $_SESSION['id'] = $row['id'];
+            $_SESSION['id_admin'] = $row['id_admin'];
+            $_SESSION['nama_admin'] = $row['nama_admin'];
 
             header('Location: index.php');
             exit();
@@ -39,16 +43,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login Laundry Tel-U</title>
-
-    <script>
-        window.onload = function() {
-            const urlParams = new URLSearchParams(window.location.search);
-
-            if (urlParams.get('register') === 'success') {
-                alert('Registrasi berhasil! Silakan login.');
-            }
-        }
-    </script>
 
     <style>
 
@@ -214,11 +208,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <button type="submit" class="btn-primary">
             Login
         </button>
-
-        <p class="text-muted">
-            Belum punya akun?
-            <a href="register.php">Daftar di sini</a>
-        </p>
 
     </form>
 
