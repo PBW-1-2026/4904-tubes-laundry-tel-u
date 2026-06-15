@@ -189,8 +189,6 @@
         <div class="logo">Laundry Tel-U</div>
         <div class="menu">
             <a href="index.html">Home</a>
-            <a href="index.html#layanan">Layanan</a>
-            <a href="history.html">History</a>
         </div>
     </div>
 </nav>
@@ -200,15 +198,15 @@
         <h2>Form Pembayaran Laundry</h2>
 
         <form id="paymentForm">
-
-            <div class="input-group">
-                <label for="layanan">Jenis Layanan</label>
-                <select id="layanan">
-                    <option value="6000">Cuci Kering (Rp 6.000/kg)</option>
-                    <option value="9000">Cuci Setrika (Rp 9.000/kg)</option>
-                    <option value="15000">Cuci Spesial (Rp 15.000/kg)</option>
-                    <option value="8000">Setrika Saja (Rp 8.000/kg)</option>
-                </select>
+            <div class="summary-box">
+                <h3>Ringkasan Pembayaran</h3>
+                <p id="notaNama">Nama: </p>
+                <p id="notaHp">No HP: </p>
+                <p id="notaLayanan">Jenis Layanan: </p>
+                <p id="notaBerat">Berat: </p>
+                <p id="notaEstimasi">Estimasi: </p>
+                <p id="notaAlamat">Alamat: </p>
+                <p id="notaTotal">Total: Rp 0</p>
             </div>
 
             <div class="input-group">
@@ -219,11 +217,7 @@
                 </select>
             </div>
 
-            <div class="summary-box">
-                <h3>Ringkasan Pembayaran</h3>
-                <p id="detailText">Harga layanan: Rp 0/kg + estimasi Rp 0/kg</p>
-                <p id="totalText">Total: Rp 0</p>
-            </div>
+            
 
             <div id="notaPembayaran" class="nota">
                 <h3>Nota Pembayaran</h3>
@@ -239,8 +233,6 @@
 
             <button type="submit">Bayar Sekarang</button>
         </form>
-
-        <a href="index.html" class="back">← Kembali ke Beranda</a>
     </div>
 </div>
 

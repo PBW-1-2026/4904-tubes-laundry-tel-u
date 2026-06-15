@@ -223,7 +223,7 @@ $nama_admin = $row['nama_admin'];
                 <div class="navbar-user">
                     Welcome, <?php echo htmlspecialchars($nama_admin); ?>!
                 </div>
-                <a href="logout.php" class="btn-danger">Logout</a>
+                <a href="history.php" class="btn-danger">History</a>
             </div>
         </div>
     </nav>
@@ -233,7 +233,7 @@ $nama_admin = $row['nama_admin'];
             <h1>Laundry Wangi & Bersih</h1>
             <div class="hero-buttons">
                 <a href="form_pesan.php" class="btn-light">Mulai Laundry</a>
-                <a href="#layanan" class="btn-outline-light">Data Pelanggan</a>
+                <a href="#layanan" class="btn-outline-light">Layanan</a>
             </div>
         </div>
     </section>
