@@ -277,7 +277,7 @@ body{
                             <a href="update_status.php?id=<?php echo $row['id']; ?>&status=Selesai" 
                                style="display: block; text-align: center; background: #fd7e14; color: white; text-decoration: none; padding: 10px; border-radius: 10px; font-size: 14px; font-weight: bold; transition: .3s;"
                                onclick="return confirm('Apakah laundry milik <?php echo htmlspecialchars($row['nama_pelanggan']); ?> sudah selesai dikerjakan?')">
-                               ✓ Tandai Selesai
+                               Tandai Selesai
                             </a>
                         <?php } else { ?>
                             <div style="text-align: center; color: #28a745; font-size: 13px; font-style: italic; padding: 9px; border: 1px dashed #28a745; border-radius: 10px; background: #f4fff4; font-weight: 500;">

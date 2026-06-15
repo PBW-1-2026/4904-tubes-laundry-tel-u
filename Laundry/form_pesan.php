@@ -68,6 +68,7 @@
             <div class="input-group">
                 <label>Estimasi Waktu Kecepatan</label>
                 <select name="estimasi_paket" required>
+                    <option value="">-- Pilih Estimasi --</option>
                     <option value="Reguler|0">Reguler (3 Hari) [+ Rp 0]</option>
                     <option value="Express|5000">Express (1 Hari) [+ Rp 5.000 /kg]</option>
                     <option value="Instan|10000">Instan (6 Jam) [+ Rp 10.000 /kg]</option>
