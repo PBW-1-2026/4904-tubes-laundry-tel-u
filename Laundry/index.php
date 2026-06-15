@@ -19,7 +19,6 @@ $nama_admin = $row['nama_admin'];
     <meta charset="UTF-8">
     <title>Laundry Tel-U - Jasa Laundry Profesional</title>
     <style>
-        /* RESET DASAR CSS */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -28,18 +27,15 @@ $nama_admin = $row['nama_admin'];
         body { 
             font-family: Arial, Helvetica, sans-serif; 
             color: #333; 
-            padding-top: 70px; /* Menghilangkan space kosong & memberi ruang bagi navbar fixed */
+            padding-top: 70px; 
             background-color: #ffffff;
         }
-        
         .container {
             width: 100%;
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
         }
-
-        /* NAVBAR (Fixed di atas) */
         .navbar { 
             background: white; 
             box-shadow: 0 2px 15px rgba(0,0,0,0.1); 
@@ -83,8 +79,6 @@ $nama_admin = $row['nama_admin'];
         .btn-danger:hover {
             background-color: #bd2130;
         }
-
-        /* HERO BANNER (Warna Merah Tel-U) */
         .hero { 
             background-image: url('aset/Laundry home.jpeg');
             padding: 100px 0;
@@ -127,8 +121,6 @@ $nama_admin = $row['nama_admin'];
             border-radius: 6px;
             text-decoration: none;
         }
-
-        /* SECTION LAYANAN UNGGULAN */
         .layanan-section {
             padding: 80px 0;
             text-align: center;
@@ -151,8 +143,6 @@ $nama_admin = $row['nama_admin'];
             flex: 1;
             max-width: 360px;
         }
-        
-        /* CARD SERVICE (Border dipertebal jadi 3px) */
         .card-service {
             background: white;
             border: 3px solid #e0e0e0; 
@@ -170,7 +160,6 @@ $nama_admin = $row['nama_admin'];
             background-color: #f8f9fa;
             border-color: #E1251B; 
         }
-        
         .service-img {
             width: 100%;
             height: 160px;
@@ -196,8 +185,6 @@ $nama_admin = $row['nama_admin'];
             font-size: 18px;
             margin-top: auto; 
         }
-
-        /* FOOTER */
         footer { 
             background: #f8f9fa; 
             padding: 50px 0; 
@@ -223,7 +210,7 @@ $nama_admin = $row['nama_admin'];
                 <div class="navbar-user">
                     Welcome, <?php echo htmlspecialchars($nama_admin); ?>!
                 </div>
-                <a href="history.php" class="btn-danger">History</a>
+                <a href="logout.php" class="btn-danger">Logout</a>
             </div>
         </div>
     </nav>
@@ -233,7 +220,7 @@ $nama_admin = $row['nama_admin'];
             <h1>Laundry Wangi & Bersih</h1>
             <div class="hero-buttons">
                 <a href="form_pesan.php" class="btn-light">Mulai Laundry</a>
-                <a href="#layanan" class="btn-outline-light">Layanan</a>
+                <a href="history.php" class="btn-outline-light">History</a>
             </div>
         </div>
     </section>

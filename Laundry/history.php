@@ -1,7 +1,6 @@
 <?php 
 include 'koneksi.php'; 
 
-// Array nama bulan dalam Bahasa Indonesia
 $bulan_indo = [
     '01' => 'Januari',   '02' => 'Februari', '03' => 'Maret',
     '04' => 'April',     '05' => 'Mei',      '06' => 'Juni',
@@ -9,7 +8,6 @@ $bulan_indo = [
     '10' => 'Oktober',   '11' => 'November', '12' => 'Desember'
 ];
 
-// Array nama hari dalam Bahasa Indonesia
 $hari_indo = [
     'Sunday'    => 'Minggu',
     'Monday'    => 'Senin',
@@ -34,12 +32,9 @@ $hari_indo = [
     box-sizing:border-box;
     font-family:'Segoe UI', sans-serif;
 }
-
 body{
     background:#f5f5f5;
 }
-
-/* NAVBAR */
 .navbar{
     width:100%;
     background:white;
@@ -48,7 +43,6 @@ body{
     top:0;
     z-index:1000;
 }
-
 .nav-container{
     width:90%;
     max-width:1200px;
@@ -58,13 +52,11 @@ body{
     align-items:center;
     padding:18px 0;
 }
-
 .logo{
     font-size:28px;
     font-weight:bold;
     color:#E1251B;
 }
-
 .menu a{
     text-decoration:none;
     color:#444;
@@ -72,12 +64,9 @@ body{
     font-weight:500;
     transition:.3s;
 }
-
 .menu a:hover{
     color:#E1251B;
 }
-
-/* MAIN */
 .main{
     width:90%;
     max-width:1200px;
@@ -85,39 +74,29 @@ body{
     padding-top:120px;
     padding-bottom:50px;
 }
-
-/* HEADER */
 .page-header{
     margin-bottom:35px;
 }
-
 .page-header h1{
     font-size:42px;
     color:#222;
     margin-bottom:10px;
 }
-
 .page-header span{
     color:#E1251B;
 }
-
-/* HISTORY CONTAINER */
 .history-box{
     background:white;
     border-radius:30px;
     padding:35px;
     box-shadow:0 10px 40px rgba(0,0,0,0.08);
 }
-
-/* DATE SECTION */
 .date-section{
     margin-bottom:40px;
 }
-
 .date-section:last-child{
     margin-bottom: 0;
 }
-
 .date-title{
     font-size:22px;
     font-weight:bold;
@@ -126,15 +105,11 @@ body{
     padding-left:14px;
     margin-bottom:20px;
 }
-
-/* GRID */
 .order-grid{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
     gap:20px;
 }
-
-/* CARD */
 .order-card{
     background:#fff;
     border:1px solid #eee;
@@ -145,32 +120,26 @@ body{
     flex-direction: column;
     justify-content: space-between;
 }
-
 .order-card:hover{
     transform:translateY(-5px);
     border-color:#E1251B;
     box-shadow:0 8px 25px rgba(0,0,0,0.08);
 }
-
 .order-card h3{
     color:#E1251B;
     margin-bottom:12px;
 }
-
 .order-card p{
     color:#555;
     margin-bottom:8px;
     font-size:15px;
 }
-
 .price{
     margin-top:15px;
     font-size:20px;
     font-weight:bold;
     color:#E1251B;
 }
-
-/* EMPTY */
 .empty{
     text-align:center;
     padding:50px;
@@ -178,7 +147,6 @@ body{
     font-size:18px;
 }
 
-/* RESPONSIVE */
 @media(max-width:768px){
     .page-header h1{
         font-size:34px;
@@ -208,7 +176,6 @@ body{
 
     <div class="history-box">
         <?php
-        // Ambil data pemesanan digabung dengan nama layanan terkait dari database
         $query_history = "SELECT orders.*, services.nama_layanan 
                           FROM orders 
                           JOIN services ON orders.id_layanan = services.id 
@@ -222,21 +189,16 @@ body{
 
             while($row = mysqli_fetch_assoc($result_history)) {
                 
-                // Mengambil waktu transaksi saat ini (bisa diganti kolom waktu dari DB kamu)
                 $waktu_transaksi = time(); 
-                
                 $hari_format = date('l', $waktu_transaksi);
                 $nama_hari   = $hari_indo[$hari_format];
-                
                 $tgl_angka   = date('d', $waktu_transaksi);
                 $kode_bulan  = date('m', $waktu_transaksi);
                 $nama_bulan  = $bulan_indo[$kode_bulan];
                 $tahun       = date('Y', $waktu_transaksi);
-                
                 $tanggal_sekarang = $nama_hari . ", " . $tgl_angka . " " . $nama_bulan . " " . $tahun;
                 $jam_menit        = date('H:i', $waktu_transaksi);
 
-                // Logika Pengelompokkan Kotak Berdasarkan Tanggal yang Sama
                 if ($tanggal_sekarang != $tanggal_sebelumnya) {
                     if ($tanggal_sebelumnya != "") {
                         echo '</div></div>'; 
@@ -297,6 +259,5 @@ body{
     </div>
 
 </section>
-
 </body>
 </html>
