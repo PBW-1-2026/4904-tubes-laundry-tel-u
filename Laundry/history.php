@@ -59,13 +59,10 @@ body{
 }
 .menu a{
     text-decoration:none;
-    color:#444;
+    color:white;
     margin-left:25px;
     font-weight:500;
     transition:.3s;
-}
-.menu a:hover{
-    color:#E1251B;
 }
 .main{
     width:90%;
@@ -121,9 +118,7 @@ body{
     justify-content: space-between;
 }
 .order-card:hover{
-    transform:translateY(-5px);
     border-color:#E1251B;
-    box-shadow:0 8px 25px rgba(0,0,0,0.08);
 }
 .order-card h3{
     color:#E1251B;
@@ -133,6 +128,17 @@ body{
     color:#555;
     margin-bottom:8px;
     font-size:15px;
+}
+.btn-danger {
+    background-color: #dc3545;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+}
+.btn-danger:hover {
+    background-color: #bd2130;
 }
 .price{
     margin-top:15px;
@@ -164,7 +170,7 @@ body{
 <nav class="navbar">
     <div class="nav-container">
         <div class="logo">Laundry Tel-U</div>
-        <div class="menu"><a href="index.php">Home</a></div>
+        <div class="menu"><a href="index.php" class="btn-danger">Home</a></div>
     </div>
 </nav>
 
@@ -179,7 +185,7 @@ body{
         $query_history = "SELECT orders.*, services.nama_layanan 
                           FROM orders 
                           JOIN services ON orders.id_layanan = services.id 
-                          ORDER BY orders.id DESC";
+                          ORDER BY orders.created_at DESC";
         
         $result_history = mysqli_query($conn, $query_history);
 
@@ -189,7 +195,7 @@ body{
 
             while($row = mysqli_fetch_assoc($result_history)) {
                 
-                $waktu_transaksi = time(); 
+                $waktu_transaksi = strtotime($row['created_at']); 
                 $hari_format = date('l', $waktu_transaksi);
                 $nama_hari   = $hari_indo[$hari_format];
                 $tgl_angka   = date('d', $waktu_transaksi);
@@ -221,12 +227,26 @@ body{
                         <p><strong>Est. Berat :</strong> <?php echo $row['berat']; ?> Kg</p>
                         <p><strong>Jam :</strong> <?php echo $jam_menit; ?></p>
                         
-                        <p><strong>Status :</strong> 
+                        <p>
+                            <strong>Status :</strong>
+
+                            <span class="statusPesanan">
+
                             <?php if ($row['status_pesanan'] == 'Selesai') { ?>
-                                <span style="color: #28a745; font-weight: bold; background: #e8f5e9; padding: 2px 8px; border-radius: 6px;">Selesai</span>
+
+                                <span style="color:#28a745;font-weight:bold;background:#e8f5e9;padding:2px 8px;border-radius:6px;">
+                                    Selesai
+                                </span>
+
                             <?php } else { ?>
-                                <span style="color: #fd7e14; font-weight: bold; background: #fff3cd; padding: 2px 8px; border-radius: 6px;">Proses</span>
+
+                                <span style="color:#fd7e14;font-weight:bold;background:#fff3cd;padding:2px 8px;border-radius:6px;">
+                                    Proses
+                                </span>
+
                             <?php } ?>
+
+                            </span>
                         </p>
                         
                         <div class="price">
@@ -236,11 +256,25 @@ body{
 
                     <div style="margin-top: 20px;">
                         <?php if ($row['status_pesanan'] != 'Selesai') { ?>
-                            <a href="update_status.php?id=<?php echo $row['id']; ?>&status=Selesai" 
-                               style="display: block; text-align: center; background: #fd7e14; color: white; text-decoration: none; padding: 10px; border-radius: 10px; font-size: 14px; font-weight: bold; transition: .3s;"
-                               onclick="return confirm('Apakah laundry milik <?php echo htmlspecialchars($row['nama_pelanggan']); ?> sudah selesai dikerjakan?')">
-                               Tandai Selesai
-                            </a>
+                            <button
+                                class="btnSelesai"
+                                data-id="<?php echo $row['id']; ?>"
+                                style="
+                                display:block;
+                                width:100%;
+                                text-align:center;
+                                background:#fd7e14;
+                                color:white;
+                                border:none;
+                                padding:10px;
+                                border-radius:10px;
+                                font-size:14px;
+                                font-weight:bold;
+                                cursor:pointer;
+                                transition:.3s;
+                                ">
+                                Tandai Selesai
+                            </button>
                         <?php } else { ?>
                             <div style="text-align: center; color: #28a745; font-size: 13px; font-style: italic; padding: 9px; border: 1px dashed #28a745; border-radius: 10px; background: #f4fff4; font-weight: 500;">
                                 Laundry Selesai & Diambil
@@ -259,5 +293,7 @@ body{
     </div>
 
 </section>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="ajax.js"></script>
 </body>
 </html>

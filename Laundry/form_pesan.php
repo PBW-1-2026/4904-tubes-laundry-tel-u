@@ -38,12 +38,13 @@
         font-weight:bold;
         color:#E1251B;
     }
-    .menu a {
+    .menu a{
         text-decoration:none;
-        color:#444;
+        color:white;
         margin-left:25px;
         font-weight:500;
-    }
+        transition:.3s;
+    }   
     .main {
         min-height:100vh;
         display:flex;
@@ -53,10 +54,10 @@
     }
     .form-card {
         width:100%;
-        max-width:600px;
+        max-width:500px;
         background:white;
-        border-radius:30px;
-        padding:40px;
+        border-radius:25px;
+        padding:30px;
         box-shadow:0 10px 35px rgba(0,0,0,0.08);
     }
     .form-title {
@@ -104,6 +105,17 @@
     .btn-submit:hover {
         background:#c91d15;
     }
+    .btn-danger {
+        background-color: #dc3545;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-size: 14px;
+    }   
+    .btn-danger:hover {
+        background-color: #bd2130;
+    }
 
 </style>
 </head>
@@ -111,7 +123,7 @@
 <nav class="navbar">
     <div class="nav-container">
         <div class="logo">Laundry Tel-U</div>
-        <div class="menu"><a href="index.php">Home</a></div>
+        <div class="menu"><a href="index.php" class="btn-danger">Home</a></div>
     </div>
 </nav>
 
