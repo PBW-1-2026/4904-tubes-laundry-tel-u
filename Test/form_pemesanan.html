@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Pemesanan</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI', sans-serif;
+    background:#f5f5f5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.form-box{
+    background:white;
+    width:90%;
+    max-width:550px;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+h2{
+    text-align:center;
+    color:#E1251B;
+    margin-bottom:25px;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+input, textarea, select{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:15px;
+}
+
+textarea{
+    resize:none;
+    height:100px;
+}
+
+button{
+    width:100%;
+    background:#E1251B;
+    color:white;
+    border:none;
+    padding:15px;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#c91d15;
+}
+
+.back{
+    display:block;
+    text-align:center;
+    margin-top:18px;
+    text-decoration:none;
+    color:#E1251B;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="form-box">
+
+    <h2>Form Pemesanan Laundry</h2>
+
+    <form>
+
+        <div class="input-group">
+            <label>Nama Pelanggan</label>
+            <input type="text" required>
+        </div>
+
+        <div class="input-group">
+            <label>No KTP</label>
+            <input type="text" required>
+        </div>
+
+        <div class="input-group">
+            <label>No HP</label>
+            <input type="text" required>
+        </div>
+
+        <div class="input-group">
+            <label>Jenis Layanan</label>
+
+            <select>
+                <option>Cuci Kering</option>
+                <option>Cuci Setrika</option>
+                <option>Cuci Spesial</option>
+                <option>Setrika Saja</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Alamat</label>
+            <textarea required></textarea>
+        </div>
+
+        <button type="submit">
+            Simpan Pesanan
+        </button>
+
+    </form>
+
+    <a href="index.html" class="back">
+        ← Kembali ke Beranda
+    </a>
+
+</div>
+
+</body>
+</html>
