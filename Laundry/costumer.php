@@ -121,17 +121,28 @@ body{
     width:260px;
 }
 
-.card-service{
-    background:white;
-    border:3px solid #e0e0e0;
-    border-radius:15px;
-    padding:20px;
-    transition:0.3s;
-    height:100%;
+.card-service {
+    background: white;
+    border: 3px solid #e0e0e0;
+    border-radius: 15px;
+    padding: 20px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+
+    transition: all 0.3s ease;
+    cursor: pointer;
 }
 
-.card-service:hover{
-    border-color:#E1251B;
+.card-service:hover {
+    background-color: #f8f9fa;
+    border-color: #E1251B;
+
+    transform: translateY(-10px); /* naik ke atas */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15); /* bayangan */
 }
 
 .service-img{

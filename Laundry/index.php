@@ -113,6 +113,9 @@ $nama_admin = $row['nama_admin'];
             text-decoration: none;
             font-weight: bold;
         }
+        .btn-light:hover {
+            background-color: #f4efef;
+        }
         .btn-outline-light {
             background-color: transparent;
             color: white;
@@ -120,6 +123,10 @@ $nama_admin = $row['nama_admin'];
             padding: 12px 24px;
             border-radius: 6px;
             text-decoration: none;
+        }
+        .btn-outline-light:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-color: #ffffff;
         }
         .layanan-section {
             padding: 80px 0;
@@ -145,20 +152,25 @@ $nama_admin = $row['nama_admin'];
         }
         .card-service {
             background: white;
-            border: 3px solid #e0e0e0; 
+            border: 3px solid #e0e0e0;
             border-radius: 15px;
             padding: 20px;
-            height: 100%; 
+            height: 100%;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
-            transition: 0.3s;
             box-sizing: border-box;
+
+            transition: all 0.3s ease;
+            cursor: pointer;
         }
         .card-service:hover {
             background-color: #f8f9fa;
-            border-color: #E1251B; 
+            border-color: #E1251B;
+
+            transform: translateY(-10px); /* naik ke atas */
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15); /* bayangan */
         }
         .service-img {
             width: 100%;
