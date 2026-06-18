@@ -18,6 +18,7 @@ $nama_admin = $row['nama_admin'];
 <head>
     <meta charset="UTF-8">
     <title>Laundry Tel-U - Jasa Laundry Profesional</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         * {
             box-sizing: border-box;
@@ -197,6 +198,23 @@ $nama_admin = $row['nama_admin'];
             font-size: 18px;
             margin-top: auto; 
         }
+        .footer-social {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer-social a {
+            font-size: 32px;
+            color: #E1251B;
+            transition: 0.3s;
+        }
+
+        .footer-social a:hover {
+            transform: scale(1.2);
+            color: #c01d15;
+        }
         footer { 
             background: #f8f9fa; 
             padding: 50px 0; 
@@ -293,11 +311,21 @@ $nama_admin = $row['nama_admin'];
     </section>
 
     <footer>
-        <div class="container">
-            <h4>Laundry Tel-U</h4>
-            <p>Solusi laundry praktis untuk mahasiswa dan keluarga.</p>
+    <div class="container">
+        <h4>Laundry Tel-U</h4>
+        <p>Solusi laundry praktis untuk mahasiswa dan keluarga.</p>
+
+        <div class="footer-social">
+            <a href="https://wa.me/6282123376984" target="_blank" title="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+
+            <a href="https://www.instagram.com/queueyyyy" target="_blank" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
         </div>
-    </footer>
+    </div>
+</footer>
 
 </body>
 </html>

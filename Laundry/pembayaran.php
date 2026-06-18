@@ -41,7 +41,6 @@ if (isset($_POST['final_bayar'])) {
         mysqli_query($conn, $query_payment);
 
         echo "<script>
-                alert('Pembayaran sukses diproses ke database!');
                 window.location.href = 'history.php';
               </script>";
         exit();
