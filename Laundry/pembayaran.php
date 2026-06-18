@@ -153,6 +153,44 @@ if (isset($_POST['final_bayar'])) {
         button:hover {
             background:#c91d15;
         }
+        .button-group{
+            display:flex;
+            gap:10px;
+            margin-top:15px;
+        }
+
+        .btn-edit,
+        .btn-delete{
+            flex:1;
+            padding:8px 12px;
+            border:none;
+            border-radius:8px;
+            font-size:13px;
+            font-weight:600;
+            cursor:pointer;
+            color:white;
+        }
+
+        .btn-edit{
+            background:#3498db;
+        }
+
+        .btn-edit:hover{
+            background:#2980b9;
+        }
+
+        .btn-delete{
+            background:#e74c3c;
+        }
+
+        .btn-delete:hover{
+            background:#c0392b;
+        }
+        button[type="submit"]{
+            margin-top:10px;
+            padding:12px;
+            font-size:15px;
+        }
     </style>
 </head>
 <body>
@@ -195,9 +233,27 @@ if (isset($_POST['final_bayar'])) {
                 </select>
             </div>
 
-            <button type="submit" name="final_bayar">Bayar Sekarang</button>
-        </form>
-    </div>
+            <div class="button-group">
+
+                <button type="button"
+                        class="btn-edit"
+                        onclick="history.back()">
+                    Edit
+                </button>
+
+                <button type="button"
+                        class="btn-delete"
+                        onclick="if(confirm('Yakin ingin membatalkan pesanan?')) window.location.href='index.php';">
+                    Delete
+                </button>
+
+            </div>
+
+            <button type="submit" name="final_bayar">
+                Bayar Sekarang
+            </button>
+                    </form>
+                </div>
 </div>
 </body>
 </html>
