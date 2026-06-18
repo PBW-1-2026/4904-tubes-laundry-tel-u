@@ -253,10 +253,15 @@ footer h4{
 </section>
 
 <footer>
-    <div class="container">
-        <h4>Laundry Tel-U</h4>
-        <p>Solusi laundry praktis untuk mahasiswa dan keluarga.</p>
-    </div>
+    <div class="footer-social">
+            <a href="https://wa.me/6282123376984" target="_blank" title="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+
+            <a href="https://www.instagram.com/queueyyyy" target="_blank" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </div>
 </footer>
 
 </body>
