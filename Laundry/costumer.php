@@ -180,8 +180,26 @@ footer h4{
     color:#E1251B;
     margin-bottom:10px;
 }
+.footer-social {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.footer-social a {
+    font-size: 32px;
+    color: #E1251B;
+    transition: 0.3s;
+}
+
+.footer-social a:hover {
+    transform: scale(1.2);
+    color: #c01d15;
+}
 
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
@@ -253,7 +271,11 @@ footer h4{
 </section>
 
 <footer>
-    <div class="footer-social">
+    <div class="container">
+        <h4>Laundry Tel-U</h4>
+        <p>Solusi laundry praktis untuk mahasiswa dan keluarga.</p>
+
+        <div class="footer-social">
             <a href="https://wa.me/6282123376984" target="_blank" title="WhatsApp">
                 <i class="fab fa-whatsapp"></i>
             </a>
@@ -262,6 +284,7 @@ footer h4{
                 <i class="fab fa-instagram"></i>
             </a>
         </div>
+    </div>
 </footer>
 
 </body>
